@@ -15,6 +15,7 @@ import (
 var (
 	flagPreview = flag.Bool("preview", true, "Preview (diff) the changes to the ACL")
 	flagCommit  = flag.Bool("commit", false, "Commit the ACL changes")
+	flagConfig  = flag.String("config", "", "Path to a configuration file")
 )
 
 func diff(old, new string) string {
@@ -54,12 +55,7 @@ func getClient(config *config.Config) *tailscale.Client {
 	}
 }
 
-func run(filename string) error {
-	cfg, err := config.Read("config.yml")
-	if err != nil {
-		return err
-	}
-
+func run(cfg *config.Config, filename string) error {
 	newACL, err := readACLFile(filename)
 	if err != nil {
 		return err
@@ -112,7 +108,21 @@ func main() {
 		os.Exit(1)
 	}
 
-	if err := run(filename); err != nil {
+	var (
+		conf *config.Config
+		err  error
+	)
+	if *flagConfig != "" {
+		conf, err = config.NewFromFile(*flagConfig)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "ERROR: %s\n", err)
+			os.Exit(1)
+		}
+	} else {
+		conf = config.New()
+	}
+
+	if err := run(conf, filename); err != nil {
 		fmt.Fprintf(os.Stderr, "ERROR: %s\n", err)
 		os.Exit(1)
 	}

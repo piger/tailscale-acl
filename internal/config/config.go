@@ -13,7 +13,16 @@ type Config struct {
 	OAuthClientSecret string `yaml:"oauth_client_secret"`
 }
 
-func Read(filename string) (*Config, error) {
+func New() *Config {
+	return &Config{
+		APIKey:            os.Getenv("TAILSCALE_API_KEY"),
+		Tailnet:           os.Getenv("TAILSCALE_TAILNET"),
+		OAuthClientID:     os.Getenv("TAILSCALE_OAUTH_CLIENT_ID"),
+		OAuthClientSecret: os.Getenv("TAILSCALE_OAUTH_CLIENT_SECRET"),
+	}
+}
+
+func NewFromFile(filename string) (*Config, error) {
 	fh, err := os.Open(filename)
 	if err != nil {
 		return nil, err
