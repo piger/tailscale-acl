@@ -7,8 +7,10 @@ import (
 )
 
 type Config struct {
-	APIKey  string `yaml:"api_key"`
-	Tailnet string `yaml:"tailnet"`
+	APIKey            string `yaml:"api_key"`
+	Tailnet           string `yaml:"tailnet"`
+	OAuthClientID     string `yaml:"oauth_client_id"`
+	OAuthClientSecret string `yaml:"oauth_client_secret"`
 }
 
 func Read(filename string) (*Config, error) {

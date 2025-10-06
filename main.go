@@ -35,6 +35,25 @@ func readACLFile(filename string) (string, error) {
 	return string(bf), nil
 }
 
+// getClient returns a Tailscale client, using OAuth authentication if configured.
+func getClient(config *config.Config) *tailscale.Client {
+	if config.OAuthClientID != "" && config.OAuthClientSecret != "" {
+		return &tailscale.Client{
+			Tailnet: config.Tailnet,
+			HTTP: tailscale.OAuthConfig{
+				ClientID:     config.OAuthClientID,
+				ClientSecret: config.OAuthClientSecret,
+				Scopes:       []string{"policy_file", "policy_file:read"},
+			}.HTTPClient(),
+		}
+	}
+
+	return &tailscale.Client{
+		Tailnet: config.Tailnet,
+		APIKey:  config.APIKey,
+	}
+}
+
 func run(filename string) error {
 	cfg, err := config.Read("config.yml")
 	if err != nil {
@@ -47,10 +66,7 @@ func run(filename string) error {
 	}
 
 	ctx := context.Background()
-	client := &tailscale.Client{
-		Tailnet: cfg.Tailnet,
-		APIKey:  cfg.APIKey,
-	}
+	client := getClient(cfg)
 	policyFile := client.PolicyFile()
 
 	rawACL, err := policyFile.Raw(ctx)
