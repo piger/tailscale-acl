@@ -5,12 +5,11 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"strings"
 
-	"github.com/peter-evans/patience"
 	"github.com/piger/tailscale-acl/internal/config"
 	"github.com/tailscale/hujson"
 	"tailscale.com/client/tailscale/v2"
+	"znkr.io/diff/textdiff"
 )
 
 var (
@@ -19,10 +18,7 @@ var (
 )
 
 func diff(old, new string) string {
-	a := strings.Split(old, "\n")
-	b := strings.Split(new, "\n")
-	diffs := patience.Diff(a, b)
-	return patience.UnifiedDiffText(diffs)
+	return textdiff.Unified(old, new, textdiff.IndentHeuristic())
 }
 
 func readACLFile(filename string) (string, error) {
