@@ -55,8 +55,8 @@ func getClient(config *config.Config) *tailscale.Client {
 	}
 }
 
-func run(cfg *config.Config, filename string) error {
-	newACL, err := readACLFile(filename)
+func run(cfg *config.Config, policyFilename string) error {
+	newACL, err := readACLFile(policyFilename)
 	if err != nil {
 		return err
 	}
@@ -102,8 +102,8 @@ func main() {
 	flag.Usage = usage
 	flag.Parse()
 
-	filename := flag.Arg(0)
-	if filename == "" {
+	policyFilename := flag.Arg(0)
+	if policyFilename == "" {
 		usage()
 		os.Exit(1)
 	}
@@ -122,7 +122,7 @@ func main() {
 		conf = config.New()
 	}
 
-	if err := run(conf, filename); err != nil {
+	if err := run(conf, policyFilename); err != nil {
 		fmt.Fprintf(os.Stderr, "ERROR: %s\n", err)
 		os.Exit(1)
 	}
