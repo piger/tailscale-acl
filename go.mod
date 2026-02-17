@@ -7,8 +7,8 @@ toolchain go1.24.5
 require (
 	github.com/tailscale/hujson v0.0.0-20250605163823-992244df8c5a
 	gopkg.in/yaml.v3 v3.0.1
-	tailscale.com/client/tailscale/v2 v2.0.0-20250925170215-115deaf34058
-	znkr.io/diff v0.0.0-20251003084247-f3070e3cce6e
+	tailscale.com/client/tailscale/v2 v2.7.0
+	znkr.io/diff v1.0.0-beta.4
 )
 
-require golang.org/x/oauth2 v0.31.0 // indirect
+require golang.org/x/oauth2 v0.34.0 // indirect
